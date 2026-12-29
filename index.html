@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacy Notes</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eaf5f2;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #087f5b; }
+button {
+  background: #087f5b;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+}
+textarea {
+  width: 95%;
+  height: 100px;
+  margin: 10px 0;
+}
+</style>
+</head>
+<body>
+<h1>💊 Pharmacy Notes</h1>
+<h3>My Study Notes</h3>
+<textarea id="note" placeholder="Write your pharmacy notes here"></textarea>
+<br>
+<button onclick="addNote()">Add Note</button>
+<div id="notes"></div>
+<script>
+function addNote() {
+ let n = document.getElementById("note");
+ if(n.value.trim() !== "") {
+  let p = document.createElement("p");
+  p.textContent = n.value;
+  document.getElementById("notes").appendChild(p);
+  n.value = "";
+ }
+}
+</script>
+</body>
+</html>
